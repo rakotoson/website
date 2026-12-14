@@ -9,12 +9,12 @@
    Components never contain hex values. They use Tailwind classes that read
    these variables, for example:
      bg-surface  text-fg  text-fg-muted  text-fg-subtle  border-line
-     bg-card     text-accent  bg-cta  bg-violet  text-lavender  bg-neon …
+     bg-card     text-accent  bg-cta  bg-brand  text-brand-tint  bg-neon …
 
    A section picks its look with one class:
      tone-paper  white section            tone-dark  dark section (hero)
      tone-mist   very light grey section  tone-deep  darkest (footer)
-     tone-brand  lavender section
+     tone-brand  section in the brand tint (lavender)
    ========================================================================= */
 
 :root {
@@ -29,32 +29,38 @@
   --white: #ffffff;
   --mist: #f4f5fa;
 
-  /* Brand */
-  --violet: #7304c3;        /* brand color: buttons, eyebrows, links */
-  --lavender: #e2cbff;      /* background of whole sections */
+  /* Brand: violet. Change these four to recolor the whole site. */
+  --brand: #7304c3;         /* buttons, and accents on light backgrounds */
+  --brand-bright: #7c5cff;  /* button hover */
+  --brand-tint: #e2cbff;    /* lavender: background of whole sections */
+  --brand-light: #a994ff;   /* lilac: accents on dark backgrounds */
 
-  /* Secondary accents: use sparingly */
-  --lilac: #a994ff;         /* accent on dark backgrounds */
-  --violet-bright: #7c5cff; /* button hover */
+  /* Accent: eyebrows, icons, numbers, links and lines. Same color as the
+     brand by default; put other colors here to give accents their own color
+     (for example blue buttons with orange accents). */
+  --accent-on-light: var(--brand);       /* on white, mist and the tint */
+  --accent-on-dark: var(--brand-light);  /* on dark backgrounds */
+
+  /* Highlights: use sparingly */
   --neon: #11fc7b;          /* "available" dot, tiny highlights */
   --neon-halo: #82ffcd45;   /* soft glow around neon elements */
 
   /* Main call-to-action button */
-  --cta-bg: var(--violet);
-  --cta-bg-hover: var(--violet-bright);
+  --cta-bg: var(--brand);
+  --cta-bg-hover: var(--brand-bright);
   --cta-fg: var(--white);
-  --cta-glow: color-mix(in srgb, var(--violet) 55%, transparent); /* soft shadow on hover */
+  --cta-glow: color-mix(in srgb, var(--brand) 55%, transparent); /* soft shadow on hover */
 
   /* Text selection */
-  --selection-bg: var(--lavender);
+  --selection-bg: var(--brand-tint);
   --selection-fg: var(--ink);
 
   /* Gradients */
-  --gradient-soft: linear-gradient(180deg, var(--white) 0%, var(--lavender) 100%); /* white -> lavender */
+  --gradient-soft: linear-gradient(180deg, var(--white) 0%, var(--brand-tint) 100%); /* white -> brand tint */
   --gradient-veil: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--ink-deep) 85%, transparent) 100%); /* dark veil over photos */
   --hero-glow:
-    radial-gradient(55% 60% at 85% 0%, color-mix(in srgb, var(--violet) 45%, transparent) 0%, transparent 70%),
-    radial-gradient(35% 40% at 0% 100%, color-mix(in srgb, var(--lilac) 18%, transparent) 0%, transparent 70%);
+    radial-gradient(55% 60% at 85% 0%, color-mix(in srgb, var(--brand) 45%, transparent) 0%, transparent 70%),
+    radial-gradient(35% 40% at 0% 100%, color-mix(in srgb, var(--accent-on-dark) 18%, transparent) 0%, transparent 70%);
 
   /* Modal backdrop */
   --backdrop: color-mix(in srgb, var(--ink-deep) 55%, transparent);
@@ -62,7 +68,7 @@
 
 /* Dark mode overrides of the global values above */
 .dark {
-  --gradient-soft: linear-gradient(180deg, var(--ink) 0%, color-mix(in oklab, var(--violet) 22%, var(--ink)) 100%);
+  --gradient-soft: linear-gradient(180deg, var(--ink) 0%, color-mix(in oklab, var(--brand) 22%, var(--ink)) 100%);
   --backdrop: color-mix(in srgb, var(--ink-deep) 75%, transparent);
 }
 
@@ -70,7 +76,7 @@
    --surface  section background
    --fg       headings and main text
    --card     background of cards and panels inside the section
-   --accent   eyebrows, icons, links
+   --accent   eyebrows, icons, links (--accent-on-light or --accent-on-dark)
    ------------------------------------------------------------------------ */
 
 :root,
@@ -78,35 +84,35 @@
   --surface: var(--white);
   --fg: var(--ink);
   --card: var(--mist);
-  --accent: var(--violet);
+  --accent: var(--accent-on-light);
 }
 
 .tone-mist {
   --surface: var(--mist);
   --fg: var(--ink);
   --card: var(--white);
-  --accent: var(--violet);
+  --accent: var(--accent-on-light);
 }
 
 .tone-brand {
-  --surface: var(--lavender);
+  --surface: var(--brand-tint);
   --fg: var(--ink);
   --card: color-mix(in srgb, var(--white) 55%, transparent);
-  --accent: var(--violet);
+  --accent: var(--accent-on-light);
 }
 
 .tone-dark {
   --surface: var(--ink);
   --fg: var(--white);
   --card: color-mix(in srgb, var(--white) 5%, transparent);
-  --accent: var(--lilac);
+  --accent: var(--accent-on-dark);
 }
 
 .tone-deep {
   --surface: var(--ink-deep);
   --fg: var(--white);
   --card: color-mix(in srgb, var(--white) 5%, transparent);
-  --accent: var(--lilac);
+  --accent: var(--accent-on-dark);
 }
 
 /* ---- 2. TONES — dark mode ---------------------------------------------- */
@@ -116,21 +122,21 @@
   --surface: var(--ink);
   --fg: var(--white);
   --card: color-mix(in srgb, var(--white) 4%, transparent);
-  --accent: var(--lilac);
+  --accent: var(--accent-on-dark);
 }
 
 .dark .tone-mist {
   --surface: var(--ink-warm);
   --fg: var(--white);
   --card: color-mix(in srgb, var(--white) 5%, transparent);
-  --accent: var(--lilac);
+  --accent: var(--accent-on-dark);
 }
 
 .dark .tone-brand {
-  --surface: color-mix(in oklab, var(--violet) 20%, var(--ink));
+  --surface: color-mix(in oklab, var(--brand) 20%, var(--ink));
   --fg: var(--white);
   --card: color-mix(in srgb, var(--white) 6%, transparent);
-  --accent: var(--lavender);
+  --accent: var(--brand-tint);
 }
 
 .dark .tone-dark {
@@ -139,7 +145,7 @@
 
 /* ---- Shades derived from --fg, recomputed inside every tone ------------
    Raise the percentages for more contrast. Keep --fg-subtle at 68% or more:
-   below that, small text on the lavender section fails WCAG AA (4.5:1).
+   below that, small text on the brand tint section fails WCAG AA (4.5:1).
    ------------------------------------------------------------------------ */
 
 :root,

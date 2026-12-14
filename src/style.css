@@ -37,10 +37,12 @@
   --color-ink-deep: var(--ink-deep);
   --color-white: var(--white);
   --color-mist: var(--mist);
-  --color-violet: var(--violet);
-  --color-lavender: var(--lavender);
-  --color-lilac: var(--lilac);
-  --color-violet-bright: var(--violet-bright);
+  --color-brand: var(--brand);
+  --color-brand-tint: var(--brand-tint);
+  --color-brand-light: var(--brand-light);
+  --color-brand-bright: var(--brand-bright);
+  --color-accent-on-light: var(--accent-on-light);
+  --color-accent-on-dark: var(--accent-on-dark);
   --color-neon: var(--neon);
   --color-neon-halo: var(--neon-halo);
   --color-cta: var(--cta-bg);
