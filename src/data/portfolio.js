@@ -275,13 +275,13 @@ export const contactInfo = {
   en: {
     email: 'navotra.rakotoson@gmail.com',
     phone: '+261 34 93 543 89',
-    location: 'Remote from Madagascar, available worldwide',
+    location: 'Remote from Madagascar (UTC+3), available worldwide',
     languages: 'English, French'
   },
   fr: {
     email: 'navotra.rakotoson@gmail.com',
     phone: '+261 34 93 543 89',
-    location: 'À distance depuis Madagascar, disponible dans le monde entier',
+    location: 'À distance depuis Madagascar (UTC+3), disponible dans le monde entier',
     languages: 'Anglais, Français'
   }
 };
