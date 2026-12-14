@@ -24,6 +24,7 @@ const links = computed(() => [
   { label: t('nav.experience'), to: { path: '/', hash: '#experience' } },
   { label: t('nav.projects'), to: { path: '/', hash: '#projects' } },
   { label: t('nav.skills'), to: { path: '/', hash: '#skills' } },
+  { label: t('nav.engagement'), to: { path: '/', hash: '#engagement' } },
   { label: t('nav.faq'), to: { path: '/', hash: '#faq' } },
   { label: t('nav.blog'), to: { path: '/blog' } }
 ]);

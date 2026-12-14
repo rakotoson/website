@@ -4,6 +4,7 @@ export default {
     experience: 'Expérience',
     projects: 'Projets',
     education: 'Formation',
+    engagement: 'Collaboration',
     faq: 'FAQ',
     blog: 'Blog',
     openMenu: 'Ouvrir le menu',
