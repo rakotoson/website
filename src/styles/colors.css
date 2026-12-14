@@ -1,0 +1,153 @@
+/* =========================================================================
+   COLORS — the single place to change the colors of the whole site.
+   -------------------------------------------------------------------------
+   1. PALETTE  Raw colors. Change a hex value here and every section,
+               button and text that uses it follows.
+   2. TONES    What each kind of section looks like (background, text,
+               cards, accent), once for light mode and once for dark mode.
+
+   Components never contain hex values. They use Tailwind classes that read
+   these variables, for example:
+     bg-surface  text-fg  text-fg-muted  text-fg-subtle  border-line
+     bg-card     text-accent  bg-cta  bg-violet  text-lavender  bg-neon …
+
+   A section picks its look with one class:
+     tone-paper  white section            tone-dark  dark section (hero)
+     tone-mist   very light grey section  tone-deep  darkest (footer)
+     tone-brand  lavender section
+   ========================================================================= */
+
+:root {
+  /* ---- 1. PALETTE ------------------------------------------------------ */
+
+  /* Dark base: never pure black */
+  --ink: #1b1d22;           /* most used dark background, text on light */
+  --ink-warm: #231f20;      /* alternate dark background */
+  --ink-deep: #0e0e10;      /* deepest dark: footer */
+
+  /* Light sections, to give the page air */
+  --white: #ffffff;
+  --mist: #f4f5fa;
+
+  /* Brand */
+  --violet: #7304c3;        /* brand color: buttons, eyebrows, links */
+  --lavender: #e2cbff;      /* background of whole sections */
+
+  /* Secondary accents: use sparingly */
+  --lilac: #a994ff;         /* accent on dark backgrounds */
+  --violet-bright: #7c5cff; /* button hover */
+  --neon: #11fc7b;          /* "available" dot, tiny highlights */
+  --neon-halo: #82ffcd45;   /* soft glow around neon elements */
+
+  /* Main call-to-action button */
+  --cta-bg: var(--violet);
+  --cta-bg-hover: var(--violet-bright);
+  --cta-fg: var(--white);
+
+  /* Text selection */
+  --selection-bg: var(--lavender);
+  --selection-fg: var(--ink);
+
+  /* Gradients */
+  --gradient-soft: linear-gradient(180deg, var(--white) 0%, var(--lavender) 100%); /* white -> lavender */
+  --gradient-veil: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--ink-deep) 85%, transparent) 100%); /* dark veil over photos */
+  --hero-glow:
+    radial-gradient(55% 60% at 85% 0%, color-mix(in srgb, var(--violet) 45%, transparent) 0%, transparent 70%),
+    radial-gradient(35% 40% at 0% 100%, color-mix(in srgb, var(--lilac) 18%, transparent) 0%, transparent 70%);
+
+  /* Modal backdrop */
+  --backdrop: color-mix(in srgb, var(--ink-deep) 55%, transparent);
+}
+
+/* Dark mode overrides of the global values above */
+.dark {
+  --gradient-soft: linear-gradient(180deg, var(--ink) 0%, color-mix(in oklab, var(--violet) 22%, var(--ink)) 100%);
+  --backdrop: color-mix(in srgb, var(--ink-deep) 75%, transparent);
+}
+
+/* ---- 2. TONES — light mode ---------------------------------------------
+   --surface  section background
+   --fg       headings and main text
+   --card     background of cards and panels inside the section
+   --accent   eyebrows, icons, links
+   ------------------------------------------------------------------------ */
+
+:root,
+.tone-paper {
+  --surface: var(--white);
+  --fg: var(--ink);
+  --card: var(--mist);
+  --accent: var(--violet);
+}
+
+.tone-mist {
+  --surface: var(--mist);
+  --fg: var(--ink);
+  --card: var(--white);
+  --accent: var(--violet);
+}
+
+.tone-brand {
+  --surface: var(--lavender);
+  --fg: var(--ink);
+  --card: color-mix(in srgb, var(--white) 55%, transparent);
+  --accent: var(--violet);
+}
+
+.tone-dark {
+  --surface: var(--ink);
+  --fg: var(--white);
+  --card: color-mix(in srgb, var(--white) 5%, transparent);
+  --accent: var(--lilac);
+}
+
+.tone-deep {
+  --surface: var(--ink-deep);
+  --fg: var(--white);
+  --card: color-mix(in srgb, var(--white) 5%, transparent);
+  --accent: var(--lilac);
+}
+
+/* ---- 2. TONES — dark mode ---------------------------------------------- */
+
+.dark,
+.dark .tone-paper {
+  --surface: var(--ink);
+  --fg: var(--white);
+  --card: color-mix(in srgb, var(--white) 4%, transparent);
+  --accent: var(--lilac);
+}
+
+.dark .tone-mist {
+  --surface: var(--ink-warm);
+  --fg: var(--white);
+  --card: color-mix(in srgb, var(--white) 5%, transparent);
+  --accent: var(--lilac);
+}
+
+.dark .tone-brand {
+  --surface: color-mix(in oklab, var(--violet) 20%, var(--ink));
+  --fg: var(--white);
+  --card: color-mix(in srgb, var(--white) 6%, transparent);
+  --accent: var(--lavender);
+}
+
+.dark .tone-dark {
+  --surface: var(--ink-deep);
+}
+
+/* ---- Shades derived from --fg, recomputed inside every tone ------------
+   Raise the percentages for more contrast. Keep --fg-subtle at 68% or more:
+   below that, small text on the lavender section fails WCAG AA (4.5:1).
+   ------------------------------------------------------------------------ */
+
+:root,
+.tone-paper,
+.tone-mist,
+.tone-brand,
+.tone-dark,
+.tone-deep {
+  --fg-muted: color-mix(in srgb, var(--fg) 78%, transparent);   /* body text */
+  --fg-subtle: color-mix(in srgb, var(--fg) 68%, transparent);  /* meta, captions */
+  --line: color-mix(in srgb, var(--fg) 12%, transparent);       /* borders */
+}

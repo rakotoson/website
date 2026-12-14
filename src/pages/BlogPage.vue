@@ -9,37 +9,39 @@ const posts = computed(() => postsData[locale.value]);
 </script>
 
 <template>
-  <div class="max-w-3xl mx-auto px-6 sm:px-8 pt-32 sm:pt-40 pb-16 sm:pb-24 min-h-screen">
-    <h1 class="font-display text-4xl sm:text-5xl font-bold tracking-tight">{{ t('blog.heading') }}</h1>
-    <p class="text-slate-600 dark:text-slate-300 leading-relaxed mt-6 max-w-xl">
-      {{ t('blog.intro') }}
-    </p>
+  <div>
+    <section class="tone-dark relative overflow-hidden">
+      <div class="bg-hero-glow absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+      <div class="relative shell pt-36 sm:pt-44 pb-16 sm:pb-20">
+        <p class="eyebrow">{{ t('blog.heading') }}</p>
+        <h1 class="h-display mt-5 max-w-3xl">{{ t('blog.title') }}</h1>
+        <p class="mt-6 max-w-xl text-lg text-fg-muted leading-relaxed">{{ t('blog.intro') }}</p>
+      </div>
+    </section>
 
-    <div class="space-y-4 mt-10">
-      <article
-        v-for="post in posts"
-        :key="post.slug"
-        class="border border-slate-200 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-600 transition-colors duration-200 p-5 sm:p-6"
-      >
-        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 dark:text-slate-400 mb-2">
-          <span>{{ post.date }}</span>
-          <span>&middot;</span>
-          <span>{{ post.readTime }}</span>
-          <span>&middot;</span>
-          <span>{{ post.tags.join(', ') }}</span>
-        </div>
-
-        <h2 class="font-display text-lg sm:text-xl font-bold text-slate-900 dark:text-white mb-2">{{ post.title }}</h2>
-        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">{{ post.excerpt }}</p>
-
+    <section class="tone-paper">
+      <div class="shell py-16 sm:py-24 grid md:grid-cols-2 gap-4">
         <router-link
+          v-for="post in posts"
+          :key="post.slug"
           :to="`/blog/${post.slug}`"
-          class="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-900 dark:text-white hover:gap-2.5 transition-all"
+          class="group rounded-lg border border-line bg-card p-6 sm:p-8 flex flex-col hover:border-accent transition-colors duration-200"
         >
-          {{ t('blog.readMore') }}
-          <ArrowRight class="w-4 h-4" />
+          <p class="font-mono text-xs text-fg-subtle">{{ post.date }} · {{ post.readTime }}</p>
+          <h2 class="mt-5 text-2xl font-medium tracking-[-0.03em] leading-[1.05]">{{ post.title }}</h2>
+          <p class="mt-3 text-fg-muted leading-relaxed">{{ post.excerpt }}</p>
+
+          <div class="mt-auto pt-8 flex flex-wrap items-center justify-between gap-4">
+            <ul class="flex flex-wrap gap-1.5">
+              <li v-for="tag in post.tags" :key="tag" class="chip">{{ tag }}</li>
+            </ul>
+            <span class="inline-flex items-center gap-1.5 text-sm font-medium text-accent">
+              {{ t('blog.readMore') }}
+              <ArrowRight class="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+            </span>
+          </div>
         </router-link>
-      </article>
-    </div>
+      </div>
+    </section>
   </div>
 </template>

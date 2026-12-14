@@ -14,37 +14,30 @@ const props = defineProps({
 const VISIBLE_COUNT = 4;
 const showAll = ref(false);
 const visibleItems = computed(() => (showAll.value ? props.items : props.items.slice(0, VISIBLE_COUNT)));
+const pad = (n) => String(n).padStart(2, '0');
 </script>
 
 <template>
   <div>
-    <div class="grid sm:grid-cols-2 gap-4 sm:gap-6">
-      <div
+    <div class="grid sm:grid-cols-2 gap-4">
+      <article
         v-for="(proj, index) in visibleItems"
         :key="index"
-        class="border border-slate-200 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-600 transition-colors duration-200 p-5 sm:p-6"
+        class="glass-card rounded-lg p-6 sm:p-8 flex flex-col hover:border-accent transition-colors duration-200"
       >
-        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2">
-          {{ proj.company }}
-        </p>
-        <h3 class="font-display text-base font-bold text-slate-900 dark:text-white mb-2">{{ proj.title }}</h3>
-        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">{{ proj.description }}</p>
-        <div class="flex flex-wrap gap-1.5">
-          <span
-            v-for="tech in proj.tech"
-            :key="tech"
-            class="text-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-400 px-2 py-0.5"
-          >
-            {{ tech }}
-          </span>
-        </div>
-      </div>
+        <p class="font-mono text-xs text-fg-subtle">{{ pad(index + 1) }} · {{ proj.company }}</p>
+        <h3 class="mt-5 text-2xl font-medium tracking-[-0.03em] leading-[1.05]">{{ proj.title }}</h3>
+        <p class="mt-3 text-fg-muted leading-relaxed">{{ proj.description }}</p>
+        <ul class="mt-auto pt-7 flex flex-wrap gap-1.5">
+          <li v-for="tech in proj.tech" :key="tech" class="chip">{{ tech }}</li>
+        </ul>
+      </article>
     </div>
 
     <button
       v-if="items.length > VISIBLE_COUNT"
       @click="showAll = !showAll"
-      class="btn-invert mt-6 px-5 py-2.5 text-sm font-semibold border border-slate-900 dark:border-white hover:bg-slate-900 hover:text-white dark:hover:bg-white dark:hover:text-slate-900 cursor-pointer"
+      class="btn btn-ghost mt-8"
     >
       {{ showAll ? t('projectsSection.showLess') : t('projectsSection.showMore', { count: items.length - VISIBLE_COUNT }) }}
     </button>

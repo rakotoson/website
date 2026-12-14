@@ -11,53 +11,56 @@ const post = computed(() => postsData[locale.value].find((p) => p.slug === route
 </script>
 
 <template>
-  <div class="max-w-3xl mx-auto px-6 sm:px-8 pt-32 sm:pt-40 pb-16 sm:pb-24 min-h-screen">
-    <router-link
-      to="/blog"
-      class="inline-flex items-center gap-2 text-sm font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
-    >
-      <ArrowLeft class="w-4 h-4" />
-      {{ t('blog.backToBlog') }}
-    </router-link>
+  <div>
+    <section class="tone-dark relative overflow-hidden">
+      <div class="bg-hero-glow absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+      <div class="relative shell pt-32 sm:pt-40 pb-14 sm:pb-16">
+        <router-link
+          to="/blog"
+          class="inline-flex items-center gap-2 text-sm text-fg-muted hover:text-fg transition-colors"
+        >
+          <ArrowLeft class="w-4 h-4" />
+          {{ t('blog.backToBlog') }}
+        </router-link>
 
-    <article v-if="post" class="mt-10">
-      <h1 class="font-display text-3xl sm:text-4xl font-bold tracking-tight">{{ post.title }}</h1>
-      <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 dark:text-slate-400 mt-4">
-        <span>{{ post.date }}</span>
-        <span>&middot;</span>
-        <span>{{ post.readTime }}</span>
-        <span>&middot;</span>
-        <span>{{ post.tags.join(', ') }}</span>
-      </div>
-
-      <div class="mt-8 space-y-5">
-        <template v-for="(block, index) in post.blocks" :key="index">
-          <p v-if="block.type === 'paragraph'" class="text-slate-600 dark:text-slate-300 leading-relaxed">
-            {{ block.text }}
-          </p>
-          <h2 v-else-if="block.type === 'heading'" class="font-display text-xl font-bold text-slate-900 dark:text-white pt-3">
-            {{ block.text }}
-          </h2>
-          <pre
-            v-else-if="block.type === 'code'"
-            class="border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/50 p-4 text-xs text-slate-700 dark:text-slate-300 overflow-x-auto"
-          ><code>{{ block.text }}</code></pre>
-          <ul v-else-if="block.type === 'list'" class="space-y-1.5">
-            <li
-              v-for="(item, itemIndex) in block.items"
-              :key="itemIndex"
-              class="flex items-start gap-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed"
-            >
-              <span class="text-slate-400 dark:text-slate-600 mt-0.5">&mdash;</span>
-              <span>{{ item }}</span>
-            </li>
-          </ul>
+        <template v-if="post">
+          <h1 class="h-section mt-10 max-w-4xl">{{ post.title }}</h1>
+          <div class="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2">
+            <span class="font-mono text-xs text-fg-subtle">{{ post.date }} · {{ post.readTime }}</span>
+            <span v-for="tag in post.tags" :key="tag" class="chip">{{ tag }}</span>
+          </div>
         </template>
+        <h1 v-else class="h-section mt-10">{{ t('blog.notFound') }}</h1>
       </div>
-    </article>
+    </section>
 
-    <div v-else class="mt-10">
-      <p class="text-slate-600 dark:text-slate-300">{{ t('blog.notFound') }}</p>
-    </div>
+    <section v-if="post" class="tone-paper">
+      <article class="shell py-14 sm:py-20">
+        <div class="max-w-3xl space-y-6">
+          <template v-for="(block, index) in post.blocks" :key="index">
+            <p v-if="block.type === 'paragraph'" class="text-[17px] text-fg-muted leading-[1.7]">
+              {{ block.text }}
+            </p>
+            <h2 v-else-if="block.type === 'heading'" class="pt-6 text-2xl sm:text-3xl font-medium tracking-[-0.03em] leading-[1.05]">
+              {{ block.text }}
+            </h2>
+            <pre
+              v-else-if="block.type === 'code'"
+              class="rounded-lg border border-line bg-card p-5 font-mono text-[13px] leading-relaxed overflow-x-auto"
+            ><code>{{ block.text }}</code></pre>
+            <ul v-else-if="block.type === 'list'" class="space-y-2.5">
+              <li
+                v-for="(item, itemIndex) in block.items"
+                :key="itemIndex"
+                class="flex gap-3 text-fg-muted leading-relaxed"
+              >
+                <span class="mt-[0.8em] h-px w-3 shrink-0 bg-accent" aria-hidden="true"></span>
+                <span>{{ item }}</span>
+              </li>
+            </ul>
+          </template>
+        </div>
+      </article>
+    </section>
   </div>
 </template>

@@ -328,3 +328,54 @@ export const education = {
     }
   ]
 };
+
+// "Trusted by teams at" band under the hero, scrolling right to left.
+// `logo`: a single-color mark drawn in the text color. To add one, drop the original in
+// public/company/, run `python3 scripts/make-logo-marks.py`, and point `logo` to the
+// generated /company/marks/<file>.png.
+// `wordmark: true`: the logo already spells the name, so the name is not repeated next to it.
+// Companies without a logo are shown as their name.
+export const clients = [
+  { name: 'Haizaha', logo: '/company/marks/haizaha.png', wordmark: true },
+  { name: 'Servyia' },
+  { name: 'Ennov IT', logo: '/company/marks/ennov_it_ltd_logo.png' },
+  { name: 'Pertimm', logo: '/company/marks/pertimm_logo.png' },
+  { name: 'Repr.dev' },
+  { name: 'Accord Knits' },
+  { name: 'Consult & Co Digital', logo: '/company/marks/consult_and_co_digital_logo.png' },
+  { name: 'Katana' },
+  { name: 'Soku', logo: '/company/marks/soku_logo.png', wordmark: true },
+  { name: 'Werenov' },
+  { name: 'Octave Telecom' },
+  { name: 'XXL Happyness' },
+  { name: 'Digidom', logo: '/company/marks/digidom_pro_logo.png', wordmark: true }
+];
+
+// Key figures under the hero. Labels and context live in i18n (figures.<id>).
+// "{years}" is replaced by the years of experience computed from the start year.
+export const figures = [
+  { id: 'years', value: '{years}+' },
+  { id: 'requests', value: '100k+' },
+  { id: 'accuracy', value: '95%' },
+  { id: 'downloads', value: '10k+' }
+];
+
+// Testimonials: the section stays hidden while `items` is empty.
+// Only add real, signed quotes. Example:
+// {
+//   quote: { en: 'Avotra shipped…', fr: 'Avotra a livré…' },
+//   name: 'Jane Doe',
+//   role: { en: 'CTO', fr: 'CTO' },
+//   company: 'Acme'
+// }
+export const testimonials = {
+  // Optional overall rating, e.g. { score: '4.9', outOf: 5, source: 'Malt' }
+  rating: null,
+  items: []
+};
+
+export const socials = {
+  github: 'https://github.com/rakotoson',
+  linkedin: 'https://www.linkedin.com/in/avotra-niaina-rakotoson-763a52165/',
+  whatsapp: `https://wa.me/${contactInfo.en.phone.replace(/\D/g, '')}`
+};

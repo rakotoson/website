@@ -28,6 +28,15 @@ A modern, responsive portfolio website built with **Vue.js 3** and **Tailwind CS
 - **Icons**: [Lucide Vue Next](https://lucide.dev/)
 - **Build Tool**: [Vite](https://vitejs.dev/)
 
+## 🎨 Theming
+
+All colors live in one file: [`src/styles/colors.css`](src/styles/colors.css).
+
+- **Palette**: the raw brand colors (dark base `#1b1d22`, violet `#7304c3`, lavender `#e2cbff`, …). Change a hex value and the whole site follows.
+- **Tones**: what each kind of section looks like in light and dark mode (`tone-paper`, `tone-mist`, `tone-brand`, `tone-dark`, `tone-deep`).
+
+Components never contain hex values; they use Tailwind classes mapped to these variables (`bg-card`, `text-fg-muted`, `border-line`, `text-accent`, `bg-cta`…). The only exception is `<meta name="theme-color">` in `index.html`, which the browser reads before any CSS loads.
+
 ## 🚀 Getting Started
 
 ### Prerequisites

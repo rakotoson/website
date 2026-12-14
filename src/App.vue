@@ -1,13 +1,18 @@
 <script setup>
-import { ref, onMounted, watch } from 'vue';
+import { ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
 import NavBar from '@/components/NavBar.vue';
+import SiteFooter from '@/components/SiteFooter.vue';
+import ContactModal from '@/components/ContactModal.vue';
+import { useContactModal } from '@/composables/useContactModal';
 import { getMeta, getPostMeta } from '@/seo';
 import { applyMeta } from '@/head';
 
 const { locale } = useI18n();
 const route = useRoute();
+const { isOpen: contactOpen, closeContact } = useContactModal();
+
 watch(locale, (value) => { document.documentElement.lang = value; }, { immediate: true });
 
 watch(
@@ -18,34 +23,23 @@ watch(
   { immediate: true }
 );
 
-const isDark = ref(true);
+// The inline script in index.html sets the class before first paint, so there is no flash.
+const isDark = ref(document.documentElement.classList.contains('dark'));
 
 const toggleTheme = () => {
   isDark.value = !isDark.value;
-  if (isDark.value) {
-    document.documentElement.classList.add('dark');
-    localStorage.setItem('theme', 'dark');
-  } else {
-    document.documentElement.classList.remove('dark');
-    localStorage.setItem('theme', 'light');
-  }
+  document.documentElement.classList.toggle('dark', isDark.value);
+  localStorage.setItem('theme', isDark.value ? 'dark' : 'light');
 };
-
-onMounted(() => {
-  const savedTheme = localStorage.getItem('theme');
-  if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-    isDark.value = true;
-    document.documentElement.classList.add('dark');
-  } else {
-    isDark.value = false;
-    document.documentElement.classList.remove('dark');
-  }
-});
 </script>
 
 <template>
-  <div class="min-h-screen text-slate-900 dark:text-white transition-colors duration-300">
+  <div class="min-h-screen flex flex-col">
     <NavBar :is-dark="isDark" @toggle-theme="toggleTheme" />
-    <router-view />
+    <main class="flex-1">
+      <router-view />
+    </main>
+    <SiteFooter />
+    <ContactModal :show="contactOpen" @close="closeContact" />
   </div>
 </template>

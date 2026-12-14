@@ -1,53 +1,272 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Source+Serif+4:wght@600;700;800&display=swap');
 @import "tailwindcss";
-@variant dark (&:where(.dark, .dark *));
+@import "lenis/dist/lenis.css";
+/* All colors live in this file: edit it to restyle the site. */
+@import "./styles/colors.css";
 
-@theme {
-  --color-white: #F5F5F5;
-  --color-black: #171717;
-}
-
-* {
-  font-family: 'Inter', sans-serif;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  @apply bg-white dark:bg-black transition-colors duration-300;
-  background-image:
-    linear-gradient(to right, rgba(15, 23, 42, 0.018) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.018) 1px, transparent 1px);
-  background-size: 40px 40px;
-}
-
-.dark body {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.018) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
-}
-
-.font-display {
-  font-family: 'Source Serif 4', Georgia, serif;
-}
-
-.section-heading {
-  font-family: 'Source Serif 4', Georgia, serif;
-  @apply text-base sm:text-lg font-bold uppercase tracking-[0.2em] text-slate-900 dark:text-white border-b border-slate-900 dark:border-white pb-2 mb-6;
-}
+@custom-variant dark (&:where(.dark, .dark *));
 
 /* ============================================
-   INDEX NUMBER (Experience / Education entries)
+   DESIGN TOKENS
    ============================================ */
-.entry-index {
-  font-family: 'Source Serif 4', Georgia, serif;
-  font-variant-numeric: tabular-nums;
+
+/* Drop Tailwind's default palette so every color comes from colors.css. */
+@theme {
+  --color-*: initial;
+
+  /* Tomato Grotesk is a commercial font: if you self-host it (see the
+     @font-face block below), it is picked first. Hanken Grotesk is the
+     free fallback loaded from Google Fonts in index.html. */
+  --font-sans: "Tomato Grotesk", "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* `inline` keeps the var() references, so tones and dark mode swap colors at runtime. */
+@theme inline {
+  /* Contextual: change with the section tone and dark mode */
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-line: var(--line);
+  --color-card: var(--card);
+  --color-accent: var(--accent);
+
+  /* Fixed palette */
+  --color-ink: var(--ink);
+  --color-ink-warm: var(--ink-warm);
+  --color-ink-deep: var(--ink-deep);
+  --color-white: var(--white);
+  --color-mist: var(--mist);
+  --color-violet: var(--violet);
+  --color-lavender: var(--lavender);
+  --color-lilac: var(--lilac);
+  --color-violet-bright: var(--violet-bright);
+  --color-neon: var(--neon);
+  --color-neon-halo: var(--neon-halo);
+  --color-cta: var(--cta-bg);
+  --color-cta-hover: var(--cta-bg-hover);
+  --color-cta-fg: var(--cta-fg);
+}
+
+/* Self-hosted Tomato Grotesk: drop the .woff2 files in public/fonts/ and uncomment.
+@font-face { font-family: "Tomato Grotesk"; src: url("/fonts/TomatoGrotesk-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Tomato Grotesk"; src: url("/fonts/TomatoGrotesk-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Tomato Grotesk"; src: url("/fonts/TomatoGrotesk-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+*/
+
+/* Page width: every section content sits in a .shell */
+@utility shell {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
+  }
 }
 
 /* ============================================
-   SKILLS MARQUEE (per-category badge rows)
+   BASE
+   ============================================ */
+@layer base {
+  html {
+    color-scheme: light;
+    background-color: var(--surface);
+    color: var(--fg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Native scrollbars and form controls follow the theme */
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply font-sans;
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  ::selection {
+    background-color: var(--selection-bg);
+    color: var(--selection-fg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+/* ============================================
+   SECTION TONES (colors defined in colors.css)
+   ============================================ */
+@layer components {
+  .tone-paper,
+  .tone-mist,
+  .tone-brand,
+  .tone-dark,
+  .tone-deep {
+    background-color: var(--surface);
+    color: var(--fg);
+  }
+
+  .bg-gradient-soft {
+    background-image: var(--gradient-soft);
+  }
+
+  .bg-hero-glow {
+    background-image: var(--hero-glow);
+  }
+
+  /* Frosted glass: nav bar, panels, modals */
+  .glass {
+    background-color: color-mix(in srgb, var(--surface) 72%, transparent);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid var(--line);
+  }
+
+  .glass-card {
+    background-color: var(--card);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--line);
+  }
+}
+
+/* ============================================
+   TYPOGRAPHY
+   Editorial tech: medium weight, tight letters, tight lines.
+   ============================================ */
+@layer components {
+  /* Big titles: up to 56px, scale with the screen */
+  .h-display {
+    font-size: clamp(2.5rem, 1.6rem + 3.2vw, 3.5rem);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    line-height: 0.93;
+  }
+
+  /* Section taglines ("Three expertises. One standard.") */
+  .h-section {
+    font-size: clamp(2rem, 1.35rem + 2.4vw, 3.5rem);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    line-height: 0.93;
+    text-wrap: balance;
+  }
+
+  .h-card {
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  /* Small uppercase label above taglines */
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .figure {
+    font-size: clamp(2.75rem, 2rem + 2.4vw, 3.5rem);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    line-height: 0.93;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ============================================
+   BUTTONS & BADGES: pill shaped
+   Cards and panels keep small radii (rounded-md 6px / rounded-lg 8px).
+   ============================================ */
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 2.75rem;
+    padding-inline: 1.25rem;
+    border-radius: 9999px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .btn-sm {
+    height: 2.25rem;
+    padding-inline: 1rem;
+    font-size: 0.875rem;
+  }
+
+  /* The one call to action */
+  .btn-cta {
+    background-color: var(--cta-bg);
+    color: var(--cta-fg);
+  }
+
+  .btn-cta:hover {
+    background-color: var(--cta-bg-hover);
+  }
+
+  .btn-ghost {
+    border: 1px solid var(--line);
+    color: var(--fg);
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--fg);
+  }
+
+  .btn-icon {
+    width: 2.75rem;
+    padding-inline: 0;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 9999px;
+    border: 1px solid var(--line);
+    padding: 0.25rem 0.625rem;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    line-height: 1.2;
+    color: var(--fg-muted);
+    white-space: nowrap;
+  }
+
+  /* Company logo drawn in the current text color: --mark is a PNG whose alpha is the shape
+     (generated by scripts/make-logo-marks.py). Size the element; the mark fits inside, left-aligned. */
+  .logo-mark {
+    background-color: currentColor;
+    -webkit-mask: var(--mark) left center / contain no-repeat;
+    mask: var(--mark) left center / contain no-repeat;
+  }
+
+  /* Neon "available" dot with its halo */
+  .status-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 9999px;
+    background-color: var(--neon);
+    box-shadow: 0 0 0 4px var(--neon-halo), 0 0 14px var(--neon-halo);
+  }
+}
+
+/* ============================================
+   LOGO MARQUEE (continuous loop, right to left)
    ============================================ */
 @keyframes marquee-x {
   from {
@@ -58,30 +277,51 @@ body {
   }
 }
 
-.marquee-left {
-  animation: marquee-x var(--marquee-duration, 30s) linear infinite;
+.marquee-track {
+  animation: marquee-x var(--marquee-duration, 40s) linear infinite;
 }
 
-.marquee-right {
-  animation: marquee-x var(--marquee-duration, 30s) linear infinite reverse;
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .marquee-left,
-  .marquee-right {
-    animation: none;
+/* ============================================
+   CAROUSEL PROGRESS
+   ============================================ */
+@keyframes carousel-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
   }
 }
 
-/* ============================================
-   INVERT-ON-HOVER BUTTON
-   ============================================ */
-.btn-invert {
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+.carousel-fill {
+  transform-origin: left;
+  animation: carousel-fill var(--carousel-duration, 6s) linear forwards;
 }
 
 /* ============================================
-   HIDDEN SCROLLBAR (horizontal nav on mobile)
+   ACCORDION (animated height)
+   ============================================ */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.accordion-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.accordion-panel > div {
+  overflow: hidden;
+}
+
+/* ============================================
+   HIDDEN SCROLLBAR
    ============================================ */
 .scrollbar-hide {
   scrollbar-width: none;
@@ -93,11 +333,11 @@ body {
 }
 
 /* ============================================
-   MODAL TRANSITIONS
+   TRANSITIONS
    ============================================ */
 .modal-enter-active,
 .modal-leave-active {
-  transition: all 0.2s ease;
+  transition: opacity 0.2s ease;
 }
 
 .modal-enter-from,
@@ -105,12 +345,41 @@ body {
   opacity: 0;
 }
 
-.modal-enter-from > div:last-child,
-.modal-leave-to > div:last-child {
-  transform: translateY(8px);
+.modal-enter-active .modal-panel,
+.modal-leave-active .modal-panel {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.modal-enter-active > div:last-child,
-.modal-leave-active > div:last-child {
-  transition: transform 0.2s ease;
+.modal-enter-from .modal-panel,
+.modal-leave-to .modal-panel {
+  transform: translateY(10px) scale(0.98);
+}
+
+.menu-enter-active,
+.menu-leave-active {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.menu-enter-from,
+.menu-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+/* ============================================
+   REDUCED MOTION
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .carousel-fill {
+    animation: none;
+  }
+
+  .accordion-panel,
+  .modal-enter-active,
+  .modal-leave-active,
+  .menu-enter-active,
+  .menu-leave-active {
+    transition: none;
+  }
 }

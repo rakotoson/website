@@ -8,31 +8,31 @@ defineProps({
 </script>
 
 <template>
-  <div>
-    <div
+  <ol class="border-t border-line">
+    <li
       v-for="(exp, index) in items"
       :key="index"
-      class="grid sm:grid-cols-[200px_1fr] gap-2 sm:gap-8 py-8 border-b border-slate-200 dark:border-slate-800 last:border-b-0"
+      class="grid md:grid-cols-[220px_1fr] gap-4 md:gap-12 py-9 sm:py-11 border-b border-line"
     >
       <div>
-        <p class="text-sm font-semibold text-slate-900 dark:text-white">{{ exp.period }}</p>
-        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">{{ exp.company }}</p>
-        <p class="text-xs text-slate-400 dark:text-slate-600 mt-0.5">{{ exp.location }}</p>
+        <p class="font-mono text-xs text-fg-subtle">{{ exp.period }}</p>
+        <p class="mt-3 font-medium">{{ exp.company }}</p>
+        <p class="text-sm text-fg-subtle">{{ exp.location }}</p>
       </div>
 
       <div>
-        <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white mb-3">{{ exp.role }}</h3>
-        <ul v-if="exp.details" class="space-y-1.5">
+        <h3 class="text-2xl font-medium tracking-[-0.03em] leading-[1.05]">{{ exp.role }}</h3>
+        <ul v-if="exp.details" class="mt-5 space-y-2.5">
           <li
             v-for="(detail, detailIndex) in exp.details"
             :key="detailIndex"
-            class="flex items-start gap-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed"
+            class="flex gap-3 text-fg-muted leading-relaxed"
           >
-            <span class="text-slate-400 dark:text-slate-600 mt-0.5">&bull;</span>
+            <span class="mt-[0.8em] h-px w-3 shrink-0 bg-accent" aria-hidden="true"></span>
             <span>{{ detail }}</span>
           </li>
         </ul>
       </div>
-    </div>
-  </div>
+    </li>
+  </ol>
 </template>

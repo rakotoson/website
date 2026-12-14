@@ -1,15 +1,30 @@
 <script setup>
-import { ref, computed } from 'vue';
+import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { skills, experience as experienceData, contactInfo as contactInfoData, education as educationData } from '@/data/portfolio';
-import ContactModal from '@/components/ContactModal.vue';
+import {
+  skills,
+  experience as experienceData,
+  contactInfo as contactInfoData,
+  education as educationData,
+  clients,
+  figures,
+  testimonials
+} from '@/data/portfolio';
+import { useContactModal } from '@/composables/useContactModal';
+import SectionHeader from '@/components/SectionHeader.vue';
 import HeaderSection from '@/components/HeaderSection.vue';
-import ExperienceSection from '@/components/ExperienceSection.vue';
-import EducationSection from '@/components/EducationSection.vue';
+import FiguresSection from '@/components/FiguresSection.vue';
 import SkillsSection from '@/components/SkillsSection.vue';
+import ExperienceSection from '@/components/ExperienceSection.vue';
 import ProjectsSection from '@/components/ProjectsSection.vue';
+import EducationSection from '@/components/EducationSection.vue';
+import EngagementSection from '@/components/EngagementSection.vue';
+import TestimonialsSection from '@/components/TestimonialsSection.vue';
+import FaqSection from '@/components/FaqSection.vue';
+import FinalCta from '@/components/FinalCta.vue';
 
 const { t, locale } = useI18n();
+const { openContact } = useContactModal();
 
 const experience = computed(() => experienceData[locale.value]);
 const contactInfo = computed(() => contactInfoData[locale.value]);
@@ -23,53 +38,65 @@ const projects = computed(() => {
   return [...primaryProjects, ...additionalProjects];
 });
 
-const showContactModal = ref(false);
-
 const startYear = 2017;
 const currentYear = new Date().getFullYear();
 const yearsOfExperience = currentYear - startYear;
+
+const figureItems = figures.map((figure) => ({
+  ...figure,
+  value: figure.value.replace('{years}', yearsOfExperience)
+}));
 </script>
 
 <template>
   <div>
-    <div class="max-w-5xl mx-auto px-6 sm:px-8 py-16 sm:py-24">
-      <!-- Header -->
-      <HeaderSection
-        :contact-info="contactInfo"
-        :years-of-experience="yearsOfExperience"
-        @get-in-touch="showContactModal = true"
-      />
+    <HeaderSection
+      :contact-info="contactInfo"
+      :years-of-experience="yearsOfExperience"
+      :clients="clients"
+      @get-in-touch="openContact"
+    />
 
-      <div class="space-y-16">
+    <FiguresSection :items="figureItems" :start-year="startYear" />
 
-        <section id="experience" class="scroll-mt-20">
-          <h2 class="section-heading">{{ t('sections.experience') }}</h2>
-          <ExperienceSection :items="experience" />
-        </section>
-
-        <section id="projects" class="scroll-mt-20">
-          <h2 class="section-heading">{{ t('sections.projects') }}</h2>
-          <ProjectsSection :items="projects" />
-        </section>
-
-        <section id="skills" class="scroll-mt-20">
-          <h2 class="section-heading">{{ t('sections.skills') }}</h2>
-          <SkillsSection :skills="skills" />
-        </section>
-
-        <section id="education" class="scroll-mt-20">
-          <h2 class="section-heading">{{ t('sections.education') }}</h2>
-          <EducationSection :items="education" />
-        </section>
+    <section id="skills" class="tone-mist scroll-mt-16">
+      <div class="shell py-20 sm:py-28">
+        <SectionHeader :eyebrow="t('stack.eyebrow')" :title="t('stack.title')" />
+        <SkillsSection class="mt-14" :skills="skills" />
       </div>
+    </section>
 
-      <!-- Footer -->
-      <footer class="mt-16 pt-6 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-400 dark:text-slate-600">
-        &copy; {{ new Date().getFullYear() }} {{ t('footer.copyright') }}
-      </footer>
-    </div>
+    <section id="experience" class="tone-paper scroll-mt-16">
+      <div class="shell py-20 sm:py-28">
+        <SectionHeader
+          :eyebrow="t('sections.experience')"
+          :title="t('experienceSection.title')"
+          :intro="t('about.bio', { years: yearsOfExperience })"
+        />
+        <ExperienceSection class="mt-14" :items="experience" />
+      </div>
+    </section>
 
-    <!-- Contact Modal Component -->
-    <ContactModal :show="showContactModal" @close="showContactModal = false" />
+    <section id="projects" class="tone-brand scroll-mt-16">
+      <div class="shell py-20 sm:py-28">
+        <SectionHeader :eyebrow="t('sections.projects')" :title="t('projectsSection.title')" />
+        <ProjectsSection class="mt-14" :items="projects" />
+      </div>
+    </section>
+
+    <section id="education" class="tone-mist scroll-mt-16">
+      <div class="shell py-20 sm:py-28">
+        <SectionHeader :eyebrow="t('sections.education')" :title="t('educationSection.title')" />
+        <EducationSection class="mt-14" :items="education" />
+      </div>
+    </section>
+
+    <EngagementSection @get-in-touch="openContact" />
+
+    <TestimonialsSection :data="testimonials" />
+
+    <FaqSection />
+
+    <FinalCta @get-in-touch="openContact" />
   </div>
 </template>

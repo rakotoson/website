@@ -1,8 +1,10 @@
 <script setup>
+import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { Network, Layers, Bot, MapPin } from 'lucide-vue-next';
 import ActionButtons from '@/components/ActionButtons.vue';
-import OfferingsSection from '@/components/OfferingsSection.vue';
-import ContactInfo from '@/components/ContactInfo.vue';
+import HeroCarousel from '@/components/HeroCarousel.vue';
+import LogoMarquee from '@/components/LogoMarquee.vue';
 
 defineProps({
   contactInfo: {
@@ -12,33 +14,59 @@ defineProps({
   yearsOfExperience: {
     type: Number,
     required: true
+  },
+  clients: {
+    type: Array,
+    required: true
   }
 });
 
 defineEmits(['get-in-touch']);
 
 const { t } = useI18n();
+
+const slides = computed(() =>
+  [
+    { key: 'architecture', icon: Network },
+    { key: 'fullstack', icon: Layers },
+    { key: 'automation', icon: Bot }
+  ].map((slide) => ({
+    ...slide,
+    title: t(`offerings.${slide.key}.title`),
+    text: t(`offerings.${slide.key}.description`)
+  }))
+);
 </script>
 
 <template>
-  <header class="min-h-screen flex flex-col gap-6 sm:gap-6">
-    <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight break-words">Avotra Niaina Rakotoson</h1>
-    <p class="text-sm sm:text-base font-semibold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">
-      {{ t('header.title') }}
-    </p>
+  <section id="top" class="tone-dark relative overflow-hidden">
+    <div class="bg-hero-glow absolute inset-0 pointer-events-none" aria-hidden="true"></div>
 
-    <p class="text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
-      {{ t('header.bio', { years: yearsOfExperience }) }}
-    </p>
+    <div class="relative shell pt-32 sm:pt-40 pb-16 sm:pb-20">
+      <div class="grid lg:grid-cols-[1.1fr_1fr] gap-12 lg:gap-16 items-end">
+        <div>
+          <p class="inline-flex items-center gap-2.5 rounded-full border border-line px-3 py-1.5 text-xs text-fg-muted">
+            <span class="status-dot" aria-hidden="true"></span>
+            {{ t('hero.status') }}
+          </p>
+          <p class="eyebrow mt-8">{{ t('hero.title') }}</p>
+          <h1 class="h-display mt-4 text-balance">Avotra Niaina Rakotoson</h1>
+          <p class="mt-6 max-w-xl text-lg text-fg-muted leading-relaxed">
+            {{ t('hero.lead', { years: yearsOfExperience }) }}
+          </p>
 
-    <ContactInfo :contact-info="contactInfo" />
+          <ActionButtons class="mt-9" @get-in-touch="$emit('get-in-touch')" />
 
-    <OfferingsSection />
+          <p class="mt-7 flex items-center gap-2 font-mono text-xs text-fg-subtle">
+            <MapPin class="w-3.5 h-3.5 shrink-0" />
+            {{ contactInfo.location }}
+          </p>
+        </div>
 
-    <p class="text-sm text-slate-500 dark:text-slate-400">
-      <span class="font-semibold text-slate-900 dark:text-white">{{ t('header.rate') }}</span> {{ t('header.rateText') }}
-    </p>
+        <HeroCarousel :slides="slides" :label="t('hero.carouselLabel')" />
+      </div>
+    </div>
 
-    <ActionButtons :contact-info="contactInfo" @get-in-touch="$emit('get-in-touch')" />
-  </header>
+    <LogoMarquee class="relative" :items="clients" :label="t('clients.label')" />
+  </section>
 </template>

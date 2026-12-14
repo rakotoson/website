@@ -10,20 +10,19 @@ const num = (index) => String(index + 1).padStart(2, '0');
 </script>
 
 <template>
-  <div>
-    <div
+  <ol class="grid md:grid-cols-3 gap-4">
+    <li
       v-for="(edu, index) in items"
       :key="index"
-      class="flex gap-4 sm:gap-6 py-6 border-b border-slate-200 dark:border-slate-800 last:border-b-0"
+      class="rounded-lg border border-line bg-card p-6 sm:p-7 flex flex-col"
     >
-      <span class="entry-index text-2xl sm:text-3xl font-bold text-slate-300 dark:text-slate-700 shrink-0">{{ num(index) }}</span>
-
-      <div class="flex-1 min-w-0">
-        <h3 class="font-display text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-1">{{ edu.title }}</h3>
-        <p class="text-sm font-semibold text-slate-600 dark:text-slate-300">{{ edu.institution }}</p>
-        <p v-if="edu.location" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{{ edu.location }}</p>
-        <p v-if="edu.detail" class="text-sm text-slate-500 dark:text-slate-400 mt-1">{{ edu.detail }}</p>
-      </div>
-    </div>
-  </div>
+      <span class="font-mono text-xs text-fg-subtle">{{ num(index) }}</span>
+      <h3 class="h-card mt-8">{{ edu.title }}</h3>
+      <p class="mt-3">{{ edu.institution }}</p>
+      <p v-if="edu.location" class="text-sm text-fg-subtle">{{ edu.location }}</p>
+      <p v-if="edu.detail" class="mt-auto pt-6">
+        <span class="chip">{{ edu.detail }}</span>
+      </p>
+    </li>
+  </ol>
 </template>
