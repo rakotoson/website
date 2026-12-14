@@ -43,6 +43,7 @@
   --cta-bg: var(--violet);
   --cta-bg-hover: var(--violet-bright);
   --cta-fg: var(--white);
+  --cta-glow: color-mix(in srgb, var(--violet) 55%, transparent); /* soft shadow on hover */
 
   /* Text selection */
   --selection-bg: var(--lavender);

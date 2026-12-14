@@ -97,6 +97,21 @@
     outline: 2px solid var(--accent);
     outline-offset: 3px;
   }
+
+  /* Everything clickable shows the hand cursor, so components need no cursor class.
+     Links already have it. */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  select,
+  summary,
+  input:is([type="checkbox"], [type="radio"], [type="submit"], [type="button"]) {
+    cursor: pointer;
+  }
+
+  :disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
 }
 
 /* ============================================
@@ -208,7 +223,21 @@
     font-weight: 500;
     white-space: nowrap;
     cursor: pointer;
-    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease,
+      box-shadow 0.2s ease,
+      transform 0.15s ease;
+  }
+
+  /* Pressed: the button sinks a little */
+  .btn:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  .btn:disabled {
+    opacity: 0.5;
   }
 
   .btn-sm {
@@ -234,6 +263,47 @@
 
   .btn-ghost:hover {
     border-color: var(--fg);
+    background-color: var(--card);
+  }
+
+  /* Icons inside buttons move toward where the button leads */
+  .btn svg {
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @media (hover: hover) {
+    .btn-cta:hover {
+      box-shadow: 0 8px 24px -10px var(--cta-glow);
+    }
+
+    .btn:hover .lucide-arrow-up-right,
+    .btn:hover .lucide-send {
+      transform: translate(2px, -2px);
+    }
+
+    .btn:hover .lucide-arrow-right {
+      transform: translateX(3px);
+    }
+
+    .btn:hover .lucide-arrow-left {
+      transform: translateX(-3px);
+    }
+
+    .btn:hover .lucide-download {
+      transform: translateY(2px);
+    }
+
+    .btn:hover .lucide-x {
+      transform: rotate(90deg);
+    }
+
+    .btn:hover .lucide-sun {
+      transform: rotate(45deg);
+    }
+
+    .btn:hover .lucide-moon {
+      transform: rotate(-20deg);
+    }
   }
 
   .btn-icon {
@@ -426,6 +496,12 @@
   .marquee-track,
   .carousel-fill {
     animation: none;
+  }
+
+  /* Buttons change color but do not move */
+  .btn:active,
+  .btn svg {
+    transform: none;
   }
 
   /* The pile still forms, without the scroll-linked shrink and fade */

@@ -87,12 +87,12 @@ const prev = () => go(index.value - 1);
       <button
         v-for="(slide, i) in slides"
         :key="slide.key"
-        class="py-2 cursor-pointer"
+        class="group py-2"
         :aria-label="t('hero.goTo', { n: i + 1 })"
         :aria-current="i === index"
         @click="go(i)"
       >
-        <span class="block h-0.5 rounded-full bg-line overflow-hidden">
+        <span class="block h-0.5 rounded-full bg-line overflow-hidden transition-transform duration-200 group-hover:scale-y-200">
           <span v-if="i < index" class="block h-full bg-fg"></span>
           <span
             v-else-if="i === index"

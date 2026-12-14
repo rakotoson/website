@@ -25,7 +25,7 @@ const toggle = (key) => {
           <h3>
             <button
               :id="`faq-${key}-trigger`"
-              class="w-full flex items-center justify-between gap-6 py-6 text-left text-lg sm:text-xl font-medium tracking-[-0.02em] cursor-pointer"
+              class="w-full flex items-center justify-between gap-6 py-6 text-left text-lg sm:text-xl font-medium tracking-[-0.02em] transition-colors hover:text-accent"
               :aria-expanded="open === key"
               :aria-controls="`faq-${key}-panel`"
               @click="toggle(key)"
