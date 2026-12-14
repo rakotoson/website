@@ -12,7 +12,7 @@
      bg-card     text-accent  bg-cta  bg-brand  text-brand-tint  bg-neon …
 
    A section picks its look with one class:
-     tone-paper  white section            tone-dark  dark section (hero)
+     tone-paper  main light background    tone-dark  dark section (hero)
      tone-mist   very light grey section  tone-deep  darkest (footer)
      tone-brand  section in the brand tint (lavender)
    ========================================================================= */
@@ -26,11 +26,12 @@
   --ink-deep: #0e0e10;      /* deepest dark: footer */
 
   /* Light sections, to give the page air */
+  --paper: #f8f5fc;         /* main light background */
   --white: #ffffff;
   --mist: #f4f5fa;
 
   /* Brand: violet. Change these four to recolor the whole site. */
-  --brand: #7304c3;         /* buttons, and accents on light backgrounds */
+  --brand: #7304c3;         /* buttons */
   --brand-bright: #7c5cff;  /* button hover */
   --brand-tint: #e2cbff;    /* lavender: background of whole sections */
   --brand-light: #a994ff;   /* lilac: accents on dark backgrounds */
@@ -38,8 +39,8 @@
   /* Accent: eyebrows, icons, numbers, links and lines. Same color as the
      brand by default; put other colors here to give accents their own color
      (for example blue buttons with orange accents). */
-  --accent-on-light: var(--brand);       /* on white, mist and the tint */
-  --accent-on-dark: var(--brand-light);  /* on dark backgrounds */
+  --accent-on-light: #9d17a8;  /* deep fuchsia, on light backgrounds: #e879f9 is too light to read there */
+  --accent-on-dark: #e879f9;   /* fuchsia, on dark backgrounds */
 
   /* Highlights: use sparingly */
   --neon: #11fc7b;          /* "available" dot, tiny highlights */
@@ -81,9 +82,9 @@
 
 :root,
 .tone-paper {
-  --surface: var(--white);
+  --surface: var(--paper);
   --fg: var(--ink);
-  --card: var(--mist);
+  --card: var(--white);
   --accent: var(--accent-on-light);
 }
 
@@ -136,7 +137,7 @@
   --surface: color-mix(in oklab, var(--brand) 20%, var(--ink));
   --fg: var(--white);
   --card: color-mix(in srgb, var(--white) 6%, transparent);
-  --accent: var(--brand-tint);
+  --accent: var(--accent-on-dark);
 }
 
 .dark .tone-dark {
