@@ -66,15 +66,15 @@ const figureItems = figures.map((figure) => ({
       </div>
     </section>
 
+    <!-- The title sits in a 1.25rem padded bar (it pins under the nav), so the top padding is 1.25rem less. -->
     <section id="experience" class="tone-paper scroll-mt-16">
-      <div class="shell py-20 sm:py-28">
-        <SectionHeader
-          :eyebrow="t('sections.experience')"
-          :title="t('experienceSection.title')"
-          :intro="t('about.bio', { years: yearsOfExperience })"
-        />
-        <ExperienceSection class="mt-14" :items="experience" />
-      </div>
+      <ExperienceSection
+        class="shell pt-15 pb-20 sm:pt-23 sm:pb-28"
+        :eyebrow="t('sections.experience')"
+        :title="t('experienceSection.title')"
+        :intro="t('about.bio', { years: yearsOfExperience })"
+        :items="experience"
+      />
     </section>
 
     <section id="projects" class="tone-brand scroll-mt-16">

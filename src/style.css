@@ -134,6 +134,13 @@
     -webkit-backdrop-filter: blur(14px);
     border: 1px solid var(--line);
   }
+
+  /* Card color laid over the section color: opaque even where --card is translucent,
+     for cards that slide over each other. */
+  .card-solid {
+    background-color: var(--surface);
+    background-image: linear-gradient(var(--card), var(--card));
+  }
 }
 
 /* ============================================
@@ -321,6 +328,52 @@
 }
 
 /* ============================================
+   EXPERIENCE STACK: pinned title, cards piling up on scroll
+   ExperienceSection.vue sets data-stack="on" when the pile fits the screen,
+   --card-h / --stack-top / --stack-gap on the list and --depth on each card
+   (how many cards lie on top of it, updated on every Lenis scroll frame).
+   ============================================ */
+.stack-head {
+  top: 4rem; /* height of the fixed nav */
+}
+
+.stack-only {
+  display: none;
+}
+
+[data-stack="on"] .stack-only {
+  display: block;
+}
+
+[data-stack="on"] .stack-head {
+  position: sticky;
+  z-index: 10;
+}
+
+[data-stack="on"] .stack-card {
+  position: sticky;
+  top: calc(var(--stack-top) + var(--i) * var(--stack-gap));
+}
+
+[data-stack="on"] .stack-card > article {
+  min-height: var(--card-h);
+  transform-origin: 50% 0;
+  transform: scale(calc(1 - min(var(--depth, 0), 3) * 0.03));
+  will-change: transform;
+}
+
+/* Cards beneath fade into the section color */
+[data-stack="on"] .stack-card > article::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: var(--surface);
+  opacity: calc(min(var(--depth, 0), 3) * 0.18);
+  pointer-events: none;
+}
+
+/* ============================================
    HIDDEN SCROLLBAR
    ============================================ */
 .scrollbar-hide {
@@ -373,6 +426,15 @@
   .marquee-track,
   .carousel-fill {
     animation: none;
+  }
+
+  /* The pile still forms, without the scroll-linked shrink and fade */
+  [data-stack="on"] .stack-card > article {
+    transform: none;
+  }
+
+  [data-stack="on"] .stack-card > article::after {
+    display: none;
   }
 
   .accordion-panel,

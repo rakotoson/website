@@ -11,6 +11,26 @@ export function initSmoothScroll() {
 
 export const getLenis = () => lenis;
 
+// Calls `callback` once per scroll frame: through Lenis when it runs, else through the native
+// scroll event (reduced motion). Returns a function that stops listening.
+export function onScroll(callback) {
+  if (lenis) return lenis.on('scroll', () => callback());
+
+  let frame = 0;
+  const handler = () => {
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      callback();
+    });
+  };
+  window.addEventListener('scroll', handler, { passive: true });
+  return () => {
+    cancelAnimationFrame(frame);
+    window.removeEventListener('scroll', handler);
+  };
+}
+
 // Scrolls to a selector or element. Sections carry scroll-margin-top for the fixed nav,
 // which both Lenis and the native fallback respect.
 export function scrollToTarget(target, { immediate = false } = {}) {
